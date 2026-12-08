@@ -3,7 +3,7 @@
   "mcpServers": {
     "vlada": {
       "type": "streamable-http",
-      "url": "https://mcp-secure.vladahealth.com/mcp"
+      "url": "https://mcp.vladahealth.com/mcp"
     }
   }
 }

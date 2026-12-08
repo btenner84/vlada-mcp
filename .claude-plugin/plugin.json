@@ -1,10 +1,25 @@
 {
   "name": "vlada",
-  "description": "Connects Claude Code to the Vlada Health MCP server: measured US healthcare data (hospital and payer prices, Medicare Advantage, Medicaid, providers, drugs) with the source and a replay hash on every answer.",
-  "version": "1.0.0",
-  "author": {"name": "Vlada Health", "email": "ben@vladahealth.com", "url": "https://www.vladahealth.com"},
+  "description": "Vlada Health's US healthcare data inside Claude Code: the Vlada connector plus four skills (which tool answers what, Star Ratings what-ifs, hospital price checks, Medicare Advantage market reads). Hospital and payer prices, Medicare Advantage and Part D, Stars, Medicaid, Marketplace, providers and drugs, with the source and date on every number.",
+  "version": "1.1.0",
+  "author": {
+    "name": "Vlada Health",
+    "email": "ben@vladahealth.com",
+    "url": "https://www.vladahealth.com"
+  },
   "homepage": "https://www.vladahealth.com/data-access",
   "repository": "https://github.com/btenner84/vlada-mcp",
   "license": "MIT",
-  "keywords": ["healthcare", "medicare", "medicaid", "price-transparency", "mcp"]
+  "keywords": [
+    "healthcare",
+    "medicare",
+    "medicare-advantage",
+    "star-ratings",
+    "medicaid",
+    "price-transparency",
+    "hospital-prices",
+    "mcp"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://www.vladahealth.com/privacy"
 }
