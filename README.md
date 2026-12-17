@@ -44,7 +44,7 @@ Claude Code plugin (the connector plus four skills, OAuth, no key to paste):
 | `hospital-price-check` | Hospital prices for a billing code or a service line, against Medicare, with a receipt when needed |
 | `medicare-advantage-market-read` | A county, state or company read from the typed tools, in five calls |
 
-The plugin is text only: a manifest, the connector's address and four skills. No scripts, no hooks, nothing runs on your computer.
+The plugin lives in `claude-plugin/` and is text only: a manifest, the connector's address and four skills. No scripts, no hooks, nothing runs on your computer.
 
 Cursor, VS Code, or any client that reads an `mcp.json`: see `examples/mcp.json`.
 

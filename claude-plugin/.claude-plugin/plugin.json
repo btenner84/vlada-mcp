@@ -1,7 +1,7 @@
 {
   "name": "vlada",
   "description": "Vlada Health's US healthcare data inside Claude Code: the Vlada connector plus four skills (which tool answers what, Star Ratings what-ifs, hospital price checks, Medicare Advantage market reads). Hospital and payer prices, Medicare Advantage and Part D, Stars, Medicaid, Marketplace, providers and drugs, with the source and date on every number.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": {
     "name": "Vlada Health",
     "email": "ben@vladahealth.com",
