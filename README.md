@@ -10,17 +10,19 @@ This repository is the public home of the connector: how to connect, runnable ex
 
 | Client | Endpoint | Auth |
 |---|---|---|
-| Claude.ai, ChatGPT (developer mode) | `https://mcp-secure.vladahealth.com/mcp` | OAuth, sign in once |
-| Claude Code, Claude Desktop, Cursor, VS Code | `https://mcp.vladahealth.com/mcp` | bearer API key |
+| Claude, ChatGPT (developer mode), Claude Code, Cursor, VS Code, Gemini CLI, any MCP client | `https://mcp.vladahealth.com/mcp` | OAuth: sign in once, a free account is made on sign-in |
+| Headless agents and scripts | `https://mcp.vladahealth.com/mcp` | header `Authorization: Bearer <VLADA_API_KEY>` (a key from your account page) |
 | Any HTTP client | `https://api.vladahealth.com/v1/tools/{name}` | bearer API key; schemas need no key |
 
-One-click connect and a free account with $5 of starting queries: https://www.vladahealth.com/data-access
+Every client, step by step, with one-click buttons: https://www.vladahealth.com/install
 
 Claude Code:
 
 ```bash
-claude mcp add --transport http vlada https://mcp.vladahealth.com/mcp --header "Authorization: Bearer $VLADA_API_KEY"
+claude mcp add --transport http --scope user vlada https://mcp.vladahealth.com/mcp
 ```
+
+Then type `/mcp`, pick `vlada` and sign in.
 
 Gemini CLI:
 
@@ -28,18 +30,27 @@ Gemini CLI:
 gemini extensions install https://github.com/btenner84/vlada-mcp
 ```
 
-Claude Code plugin (OAuth, no key to paste):
+Claude Code plugin (the connector plus four skills, OAuth, no key to paste):
 
 ```text
 /plugin marketplace add btenner84/vlada-mcp
 /plugin install vlada@vlada
 ```
 
+| Skill | What it teaches Claude |
+|---|---|
+| `vlada-data-guide` | Which Vlada tool answers which question, and the rules that keep numbers honest |
+| `stars-what-if` | Star Ratings scenarios with `get_star_scenario`: remove or re-weight a measure, a rule year, quality bonus dollars |
+| `hospital-price-check` | Hospital prices for a billing code or a service line, against Medicare, with a receipt when needed |
+| `medicare-advantage-market-read` | A county, state or company read from the typed tools, in five calls |
+
+The plugin is text only: a manifest, the connector's address and four skills. No scripts, no hooks, nothing runs on your computer.
+
 Cursor, VS Code, or any client that reads an `mcp.json`: see `examples/mcp.json`.
 
 One-click install:
 
-[![Install in Cursor](https://img.shields.io/badge/Cursor-install-000000?logo=cursor)](cursor://anysphere.cursor-deeplink/mcp/install?name=vlada&config=eyJ1cmwiOiAiaHR0cHM6Ly9tY3AudmxhZGFoZWFsdGguY29tL21jcCIsICJoZWFkZXJzIjogeyJBdXRob3JpemF0aW9uIjogIkJlYXJlciAke1ZMQURBX0FQSV9LRVl9In19) [![Install in VS Code](https://img.shields.io/badge/VS_Code-install-0098FF?logo=visualstudiocode&logoColor=fff)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%7B%22name%22%3A%20%22vlada%22%2C%20%22type%22%3A%20%22http%22%2C%20%22url%22%3A%20%22https%3A%2F%2Fmcp.vladahealth.com%2Fmcp%22%2C%20%22headers%22%3A%20%7B%22Authorization%22%3A%20%22Bearer%20%24%7Binput%3Avlada_key%7D%22%7D%2C%20%22inputs%22%3A%20%5B%7B%22id%22%3A%20%22vlada_key%22%2C%20%22type%22%3A%20%22promptString%22%2C%20%22description%22%3A%20%22Vlada%20API%20key%22%2C%20%22password%22%3A%20true%7D%5D%7D) [![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.btenner84%2Fvlada-2ea44f)](https://registry.modelcontextprotocol.io/v0/servers?search=vlada)
+[![Install in Cursor](https://img.shields.io/badge/Cursor-install-000000?logo=cursor)](https://cursor.com/install-mcp?name=vlada&config=eyJ1cmwiOiJodHRwczovL21jcC52bGFkYWhlYWx0aC5jb20vbWNwIn0=) [![Install in VS Code](https://img.shields.io/badge/VS_Code-install-0098FF?logo=visualstudiocode&logoColor=fff)](https://vscode.dev/redirect/mcp/install?name=vlada&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.vladahealth.com%2Fmcp%22%7D) [![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.btenner84%2Fvlada-2ea44f)](https://registry.modelcontextprotocol.io/v0/servers?search=vlada)
 
 
 ## What you can ask
@@ -51,7 +62,7 @@ One-click install:
 - Medicaid managed-care enrollment by state and plan, with the reporting period stated.
 - Provider identity by NPI, resolved to facility and CCN.
 
-The tool reference (42 tools, inputs, sources, known gaps) is public at https://www.vladahealth.com/tools. The REST quickstart is at https://www.vladahealth.com/tools/rest-quickstart.
+The tool reference (inputs, sources, known gaps, a real answer for each tool) is public at https://www.vladahealth.com/tools. The REST quickstart is at https://www.vladahealth.com/tools/rest-quickstart.
 
 ## A worked example: Medicare Advantage benefits, Stars and enrollment, joined
 

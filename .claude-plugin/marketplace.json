@@ -1,14 +1,30 @@
 {
   "name": "vlada",
-  "owner": {"name": "Vlada Health", "email": "ben@vladahealth.com", "url": "https://www.vladahealth.com"},
-  "metadata": {"description": "US healthcare data for Claude Code: hospital and payer prices, Medicare Advantage, Medicaid, providers, drugs, with receipts."},
+  "owner": {
+    "name": "Vlada Health",
+    "email": "ben@vladahealth.com",
+    "url": "https://www.vladahealth.com"
+  },
+  "metadata": {
+    "description": "US healthcare data for Claude Code: hospital and payer prices, Medicare Advantage, Medicaid, providers, drugs, with receipts."
+  },
   "plugins": [
     {
       "name": "vlada",
       "source": "./",
-      "description": "Connects Claude Code to the Vlada Health MCP server: measured US healthcare data with the source file, vintage and a replay hash on every answer.",
+      "description": "The Vlada connector plus four skills for US healthcare data: Medicare Advantage, Star Ratings, hospital and payer prices, Medicaid, providers and drugs, with the source and date on every number.",
       "category": "data",
-      "keywords": ["healthcare", "medicare", "medicaid", "price-transparency", "mcp"]
+      "keywords": [
+        "healthcare",
+        "medicare",
+        "medicare-advantage",
+        "star-ratings",
+        "medicaid",
+        "price-transparency",
+        "hospital-prices",
+        "mcp"
+      ],
+      "version": "1.1.0"
     }
   ]
 }
